@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRUETASKER</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            display: flex;
+            background-color: rgba(31, 29, 29, 0.438);
+            justify-content: center;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #ton {
+            color: black;
+            background: #e0f7fa;
+            width: 340px;
+            height: 40px;
+            border: white;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgb(73, 102, 50);
+
+        }
+
+        #emma {
+            width: 20px;
+            height: 5vh;
+            background-color: red;
+            color: black;
+        }
+        input {
+            width: 60%;
+            height: 40px;
+            border-radius: 15px 15px 15px 15px;
+            background-color: #e0f7fa;
+            backdrop-filter: blur(100px);
+            padding: 0 10px;
+            color: black;
+            outline: none;
+            box-shadow: 0 0 5px rgba(43, 160, 253, 0.8);
+        }
+
+        button {
+            padding: 6px 10px;
+            background-color: red;
+            color: white;
+            border: none;
+            border-radius: 4px;
+        }
+
+        #div1 {
+            background-color: #0c1618;
+            width: 570px;
+            height: 30vh;
+            display: flex;
+            gap: 10px;
+            flex-direction: column;
+            border-radius: 5px 5px 2px 2px;
+            box-shadow: 0 0 10px rgba(43, 160, 253, 1), 0 0 20px rgba(43, 160, 253, 0.6);
+            justify-content: center;
+            align-items: center;
+        }
+
+        #result {
+            background-color: #0c1618;
+            box-shadow: 0 0 20px rgba(43, 160, 253, 0.6);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 570px;
+            height: 10vh;
+        }
+
+        #ton:hover {
+            box-shadow: 0 0 10px rgba(43, 160, 253, 1), 0 0 20px rgba(43, 160, 253, 0.6);
+            background: rgba(43, 160, 253, 1);
+        }
+
+        input:hover {
+            box-shadow: 0 0 10px rgba(43, 160, 253, 1), 0 0 20px rgba(43, 160, 253, 0.6);
+        }
+
+        #edit {
+            background-color: green;
+        }
+
+        button:hover {
+            box-shadow: 0 0 10px rgb(148, 30, 30), 0 0 20px rgb(148, 30, 30);
+            background: rgb(148, 30, 30)
+        }
+
+        #edit:hover {
+            box-shadow: 0 0 10px rgb(45, 202, 58), 0 0 20px rgb(52, 112, 28);
+        }
+    </style>
+</head>
+
+<body>
+    <h1
+        style="font-weight: 900; color: white; width: 300px;  box-shadow: 0 0 10px rgba(43, 160, 253, 1), 0 0 20px rgba(43, 160, 253, 0.6); padding: 10px 0 ; height: 10vh;">
+        to do list</h1>
+    <div id="hij" style="display: flex; flex-direction: column; padding: 15px 0;">
+        <div id="div1">
+            <input type="text" id="enter">
+            <button onclick="task()" id="ton">Add</button>
+        </div>
+        <div id="output"></div>
+    </div>
+</body>
+
+</html>
+<script>
+    let enter = document.getElementById('enter')
+    let output = document.getElementById('output')
+    let result = document.getElementById('result')
+    let array = [];
+    function task() {
+        let emmanuel = enter.value.trim()
+        if (emmanuel === '') {
+            alert('enter an event')
+        }
+        else {
+            emmanuel = emmanuel[0].toUpperCase() + emmanuel.slice(1).toLowerCase();
+            array.push(emmanuel);
+            console.log(array);
+            output.innerHTML = ''
+            for (let index = 0; index < array.length; index++) {
+                output.innerHTML += `<div id= "result"><span id= "hii">${index + 1}.  ${array[index]}</span>
+        <div>
+        <button onclick="edit(${index})" id="edit">Edit</button>
+      <button onclick="del(${index})">Delete</button></div>
+    </div>`;
+            }
+        }
+        enter.value = ""
+    }
+    function del() {
+        array.splice(output, 1);
+        let confirmPrompt = confirm("would you like to delete your task");
+        if (confirmPrompt) {
+            console.log(array);
+            output.innerHTML = "";
+            for (let index = 0; index < array.length; index++) {
+                output.innerHTML += `<div id= "result"><span id= "hii">${index + 1}${array[index]}</span>
+        <div>
+        <button onclick="edit(${index})" id= "emm">Edit</button>
+      <button onclick="del(${index})">Delete</button></div>
+    </div>`;
+            }
+            alert("your task has been deleted successfuly");
+        } else {
+            alert("this operation has been cancelled");
+        }
+    }
+   function edit(index) {
+    array[index] = prompt('Make a change to your task', array[index]);
+
+    output.innerHTML = "";
+    for (let i = 0; i < array.length; i++) {
+        output.innerHTML += `<div id="result"><span id="hii">${i + 1}. ${array[i]}</span>
+        <div>
+        <button onclick="edit(${i})" id="edit">Edit</button>
+        <button onclick="del(${i})">Delete</button></div>
+        </div>`;
+    }
+
+    console.log(array);
+}
+</script>
