@@ -113,8 +113,8 @@
 
 <body>
     <h1
-        style="font-weight: 900; color: white; width: 300px;  box-shadow: 0 0 10px rgba(43, 160, 253, 1), 0 0 20px rgba(43, 160, 253, 0.6); padding: 10px 0 ; height: 10vh;">
-        to do list</h1>
+        style="font-weight: 900; color: white; width: 400px;  box-shadow: 0 0 10px rgba(43, 160, 253, 1), 0 0 20px rgba(43, 160, 253, 0.6); height: 10vh;">
+        To do list</h1>
     <div id="hij" style="display: flex; flex-direction: column; padding: 15px 0;">
         <div id="div1">
             <input type="text" id="enter">
@@ -126,60 +126,53 @@
 
 </html>
 <script>
-    let enter = document.getElementById('enter')
-    let output = document.getElementById('output')
-    let result = document.getElementById('result')
-    let array = [];
+    let enter = document.getElementById('enter');
+    let output = document.getElementById('output');
+    let array = JSON.parse(localStorage.getItem('tasks')) || [];
+    showTasks();
+
     function task() {
-        let emmanuel = enter.value.trim()
+        let emmanuel = enter.value.trim();
         if (emmanuel === '') {
-            alert('enter an event')
-        }
-        else {
+            alert('Enter an event');
+        } else {
             emmanuel = emmanuel[0].toUpperCase() + emmanuel.slice(1).toLowerCase();
             array.push(emmanuel);
-            console.log(array);
-            output.innerHTML = ''
-            for (let index = 0; index < array.length; index++) {
-                output.innerHTML += `<div id= "result"><span id= "hii">${index + 1}.  ${array[index]}</span>
-        <div>
-        <button onclick="edit(${index})" id="edit">Edit</button>
-      <button onclick="del(${index})">Delete</button></div>
-    </div>`;
-            }
+            localStorage.setItem('tasks', JSON.stringify(array));
+            showTasks();
         }
-        enter.value = ""
+        enter.value = "";
     }
-    function del() {
-        array.splice(output, 1);
-        let confirmPrompt = confirm("would you like to delete your task");
+
+    function showTasks() {
+        output.innerHTML = '';
+        for (let index = 0; index < array.length; index++) {
+            output.innerHTML += `
+            <div id="result">
+                <span id="hii">${index + 1}. ${array[index]}</span>
+                <div>
+                    <button onclick="edit(${index})" id="edit">Edit</button>
+                    <button onclick="del(${index})">Delete</button>
+                </div>
+            </div>`;
+        }
+    }
+
+    function del(index) {
+        let confirmPrompt = confirm("Would you like to delete your task?");
         if (confirmPrompt) {
-            console.log(array);
-            output.innerHTML = "";
-            for (let index = 0; index < array.length; index++) {
-                output.innerHTML += `<div id= "result"><span id= "hii">${index + 1}${array[index]}</span>
-        <div>
-        <button onclick="edit(${index})" id= "emm">Edit</button>
-      <button onclick="del(${index})">Delete</button></div>
-    </div>`;
-            }
-            alert("your task has been deleted successfuly");
+            array.splice(index, 1);
+            localStorage.setItem('tasks', JSON.stringify(array));
+            showTasks();
+            alert("Your task has been deleted successfully");
         } else {
-            alert("this operation has been cancelled");
+            alert("This operation has been cancelled");
         }
     }
-   function edit(index) {
-    array[index] = prompt('Make a change to your task', array[index]);
 
-    output.innerHTML = "";
-    for (let i = 0; i < array.length; i++) {
-        output.innerHTML += `<div id="result"><span id="hii">${i + 1}. ${array[i]}</span>
-        <div>
-        <button onclick="edit(${i})" id="edit">Edit</button>
-        <button onclick="del(${i})">Delete</button></div>
-        </div>`;
+    function edit(index) {
+        array[index] = prompt('Make a change to your task', array[index]);
+        localStorage.setItem('tasks', JSON.stringify(array));
+        showTasks();
     }
-
-    console.log(array);
-}
 </script>
